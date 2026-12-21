@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.2.1] - 2026-12-21
+
+### 适配
+
+- **适配 MaiBot 1.5.0 / Plugin SDK 2.24.0**：
+  - `host_application.max_version` 从 `1.3.99` 提升到 `1.5.99`。原声明在 MaiBot 1.5.0 下不再是
+    「次版本高 1」的兼容窗口（高出 2 个次版本），会被 `ManifestValidator` 判为
+    `Host 版本不兼容` 并**阻止插件加载**；本次更新后在 1.5.0 上可正常通过校验。
+  - `sdk.max_version` 从无实际版本对应的 `2.99.99` 收敛为实测版本 `2.24.99`（`sdk.min_version` 仍为 `2.5.0`）。
+  - 兼容性核对结论：`maisaka.planner.before_request`、`maisaka.replyer.before_request`、
+    `send_service.after_send` 三个 Hook 及其入参结构未变；Context Item 快照协议仍为
+    `CONTEXT_ITEM_SCHEMA_VERSION = 1`；工具上下文的 `user_id`、命令上下文的
+    `matched_groups` / `stream_id` / `group_id` 均保持原样；`ctx.send.*`、
+    `ctx.maisaka.proactive.trigger`、`ctx.chat.get_stream_by_group_id`、`ctx.paths.data_dir`
+    签名未变，插件无需改业务代码。
+
 ## [2.2.0] - 2026-10-25
 
 ### 新增

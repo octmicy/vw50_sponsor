@@ -188,7 +188,8 @@ caption = "这是麦麦的赞助/收款码，感谢你的支持~"
 
 ## 依赖
 
-- MaiBot Plugin SDK ≥ 2.5.0
+- MaiBot 1.0.0 – 1.5.x（当前在 MaiBot 1.5.0 上验证通过）
+- MaiBot Plugin SDK 2.5.0 – 2.24.x（当前在 SDK 2.24.0 上验证通过）
 - 无第三方 Python 依赖（仅标准库 + SDK）
 
 ## 许可证
